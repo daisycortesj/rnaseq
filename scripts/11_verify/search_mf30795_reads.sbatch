@@ -161,7 +161,7 @@ else
     # Raw sequencer files. Names in this project look like MFF1_1.fq.gz.
     while IFS= read -r fastq_path; do
         READ_FILES+=("${fastq_path}")
-    done < <(find "${RAW_MF_DIR}" -type f \( -name "*.fq.gz" -o -name "*.fastq.gz" \) | sort)
+    done < <(find -L "${RAW_MF_DIR}" -type f \( -name "*.fq.gz" -o -name "*.fastq.gz" \) | sort)
 fi
 
 
